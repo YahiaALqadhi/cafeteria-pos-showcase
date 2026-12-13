@@ -1,36 +1,49 @@
-# Cafeteria POS & Management System
+# نظام إدارة ومبيعات الكافتيريا | Cafeteria POS & Management System
 
-A desktop point-of-sale and cafeteria management application built as a training project with **Python**, **PySide6**, and **MariaDB**. The interface is Arabic and right-to-left, with support for touch, keyboard, and mouse interaction on Windows.
+نظام سطح مكتب لإدارة الكافتيريا ونقاط البيع (POS)، طُوّر كمشروع تدريبي باستخدام **Python** و**PySide6** و**MariaDB**. يوفر واجهة عربية باتجاه من اليمين إلى اليسار (RTL)، ويدعم التعامل بالفأرة ولوحة المفاتيح واللمس على Windows.
 
-**Repository purpose:** a standalone public code showcase. It is not connected to a live business database. The project contains no real customer transactions, operational backups, employee accounts, or business content. New users configure their own local database, create the first Manager account, and add categories and products through the desktop interface.
+> **الغرض من المستودع:** عرض الكود ضمن معرض الأعمال. هذه نسخة مستقلة لا تتصل بقاعدة بيانات أي منشأة، ولا تحتوي على حسابات موظفين أو معاملات أو بيانات عملاء أو نسخ احتياطية حقيقية. ينشئ كل مستخدم قاعدة بيانات وحساب مدير محليين خاصين به.
 
-## Features
+## مميزات النظام
 
-- **Cashier POS:** product browsing, search, quantities, cart, payment validation, and checkout.
-- **Receipt printing:** customer receipts, PDF export, and separate preparation-section tickets.
-- **Manager dashboard:** account management, categories, products, preparation sections, and cafeteria settings.
-- **Invoice history:** completed/voided invoices, void reasons, and employee accountability.
-- **Reports:** daily/period totals, cashier performance, products, and categories; voided invoices are excluded from totals.
-- **Operational utilities:** MariaDB backup and restore with explicit confirmation, log rotation, and permission checks in the service layer.
-- **Security:** Argon2 password hashing, parameterized SQL, transactional invoice persistence, and Manager/Cashier permissions.
+- **نقطة البيع:** عرض المنتجات والبحث عنها، تحديد الكميات، إدارة سلة المشتريات، والتحقق من الدفع وإتمام البيع.
+- **الفواتير والطباعة:** طباعة فاتورة العميل، تصديرها إلى PDF، وطباعة تذاكر مستقلة لأقسام التحضير.
+- **لوحة المدير:** إدارة المستخدمين والفئات والمنتجات وأقسام التحضير وإعدادات الكافتيريا.
+- **سجل الفواتير:** استعراض الفواتير المكتملة والملغاة، وتسجيل أسباب الإلغاء والموظف المسؤول.
+- **التقارير:** تقارير المبيعات اليومية والفترات المحددة، وأداء أمناء الصندوق والمنتجات والفئات، مع استبعاد الفواتير الملغاة من الإجماليات.
+- **النسخ الاحتياطي:** أدوات لنسخ قاعدة MariaDB احتياطيًا واستعادتها، مع التأكيد وفحوص الصلاحيات.
+- **الحماية:** تشفير كلمات المرور باستخدام Argon2، واستعلامات SQL بمعاملات، ومعاملات قاعدة بيانات لعمليات البيع، وصلاحيات منفصلة للمدير وأمين الصندوق.
 
-## Technology & architecture
+## التقنيات والبنية البرمجية
 
-| Layer | Technology |
+| المكوّن | التقنية |
 | --- | --- |
-| Desktop UI | Python, PySide6 / Qt Widgets |
-| Database | MariaDB, MariaDB Connector/Python |
-| Password hashing | argon2-cffi / Argon2id |
-| Code organization | `app/models`, `app/repositories`, `app/services`, `app/ui`, `app/utils` |
-| Local development | Windows and optionally XAMPP's MariaDB |
+| لغة البرمجة | Python 3.13 |
+| واجهة سطح المكتب | PySide6 / Qt Widgets |
+| قاعدة البيانات | MariaDB |
+| موصل قاعدة البيانات | MariaDB Connector/Python |
+| تشفير كلمات المرور | argon2-cffi / Argon2id |
+| تقسيم الكود | `app/models` و`app/repositories` و`app/services` و`app/ui` و`app/utils` |
+| بيئة التشغيل المستهدفة | Windows؛ ويمكن استخدام MariaDB المتاحة عبر XAMPP |
 
-The original development target is **Python 3.13**. Pinned dependency versions are maintained in [`requirements.txt`](requirements.txt).
+إصدارات المكتبات معرّفة في ملف [`requirements.txt`](requirements.txt).
 
-## Initial installation (Windows PowerShell)
+## المتطلبات
 
-### 1. Install dependencies
+قبل البدء، ثبّت **Git** و**Python 3.13** و**MariaDB** على Windows. يمكن تشغيل MariaDB باستخدام XAMPP، ويلزم الاتصال بالإنترنت لتثبيت حزم Python أول مرة.
 
-Ensure Python 3.13, a running MariaDB server, and any OS-level prerequisites for MariaDB Connector/Python are installed.
+## تثبيت المشروع وتشغيله
+
+اتبع الخطوات بالترتيب باستخدام **PowerShell**.
+
+### 1. تنزيل الكود من GitHub
+
+```powershell
+git clone https://github.com/YahiaALqadhi/cafeteria-pos-showcase.git
+cd cafeteria-pos-showcase
+```
+
+### 2. إنشاء بيئة Python افتراضية وتثبيت المكتبات
 
 ```powershell
 py -3.13 -m venv .venv
@@ -38,89 +51,145 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-No Python virtual environment or external dependencies are committed to the repository.
+للتأكد من توفر المكتبات الأساسية:
 
-### 2. Create a dedicated, empty database
+```powershell
+.\.venv\Scripts\python.exe -c "import mariadb, argon2, PySide6; print('All dependencies installed successfully')"
+```
 
-Create a new **local development database** named `cafeteria_pos_showcase` using phpMyAdmin or a MariaDB client. Use UTF-8 (`utf8mb4`), and configure a database user with access only to this database. Do **not** import an existing company's database or backups.
+تظل البيئة `.venv` محلية ولا تُرفع إلى المستودع.
 
-SQL for creating just the database (run as a local database administrator):
+### 3. إنشاء قاعدة بيانات MariaDB مستقلة
+
+شغّل خدمة MariaDB في XAMPP أو في تثبيت MariaDB الخاص بك، ثم افتح **phpMyAdmin** أو أي عميل MariaDB ونفّذ:
 
 ```sql
 CREATE DATABASE cafeteria_pos_showcase
-  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
 ```
 
-The repository contains [`database/schema.sql`](database/schema.sql), an **empty schema reconstructed from the repository models and SQL operations**. It has eight tables and no sample users, invoices, or products. The schema has undergone source-level consistency checks, but has not been validated against the original production schema or a live MariaDB instance. Review and test it in a fresh local database before relying on it.
+يُفضّل إنشاء مستخدم محلي خاص بهذه القاعدة ومنحه الصلاحيات اللازمة عليها فقط. **لا تستورد قاعدة بيانات مشروع أو منشأة أخرى.**
 
-### 3. Configure your terminal session
+> في هذه المرحلة تنشأ قاعدة البيانات فقط؛ الجداول الثمانية ستُنشأ تلقائيًا في الخطوة الخامسة.
 
-The current application reads **process environment variables** using `os.getenv`; it does **not** load `.env` files automatically. In the PowerShell terminal where you will run setup and the application, set:
+### 4. ضبط الاتصال بقاعدة البيانات
+
+نفّذ ما يلي داخل نافذة PowerShell نفسها التي ستستخدمها للتشغيل:
 
 ```powershell
 $env:CAFETERIA_DB_HOST = "127.0.0.1"
 $env:CAFETERIA_DB_PORT = "3306"
 $env:CAFETERIA_DB_NAME = "cafeteria_pos_showcase"
+
 $env:CAFETERIA_DB_USER = Read-Host "Local MariaDB username"
 $secure = Read-Host "Local MariaDB password" -AsSecureString
 $ptr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
+
 try {
     $env:CAFETERIA_DB_PASSWORD = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($ptr)
-} finally {
+}
+finally {
     [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ptr)
 }
+
 Remove-Variable secure, ptr
 ```
 
-Use **local development credentials only**. Environment variables apply to the current PowerShell session and its child processes; set them again in a new terminal.
+**ملاحظات:**
 
-### 4. Initialize the empty database
+- `CAFETERIA_DB_HOST` هو عنوان الخادم، مثل `127.0.0.1`؛ وليس اسم المستخدم.
+- `CAFETERIA_DB_USER` هو حساب MariaDB المحلي الذي يملك صلاحية الوصول إلى القاعدة.
+- استخدم بيانات دخول محلية، ولا ترفع كلمات المرور إلى GitHub.
+- يعتمد البرنامج على متغيرات البيئة عبر `os.getenv`، ولا يقرأ ملف `.env` تلقائيًا.
+- المتغيرات مؤقتة للجلسة الحالية؛ عند فتح نافذة جديدة، أعد ضبطها قبل تشغيل البرنامج.
 
-Run this only after creating a **new, empty** `cafeteria_pos_showcase` database:
+### 5. إنشاء جداول قاعدة البيانات
+
+تأكد أن قاعدة `cafeteria_pos_showcase` **جديدة وفارغة تمامًا**، ثم نفّذ:
 
 ```powershell
 .\.venv\Scripts\python.exe -m scripts.init_database
 ```
 
-The initializer refuses to run unless `CAFETERIA_DB_NAME` is explicitly set to a name ending in `_showcase`, and it refuses to modify a database that already contains tables. Do not retry automatically if DDL initialization is interrupted; inspect the schema first.
+يقرأ الأمر ملف [`database/schema.sql`](database/schema.sql)، وينشئ **8 جداول فارغة** دون مستخدمين أو منتجات أو فواتير.
 
-### 5. Create your first Manager account
+النتيجة المتوقعة:
+
+```text
+Created 8 empty tables in cafeteria_pos_showcase.
+Next: python create_initial_manager.py
+```
+
+**تنبيه:** نفّذ هذا الأمر مرة واحدة فقط على قاعدة فارغة. يرفض السكربت العمل إذا لم يكن اسم القاعدة محددًا صراحةً ومنتهيًا بـ `_showcase`، كما يرفض تعديل قاعدة تحتوي على جداول. إذا انقطع التنفيذ أثناء إنشاء الجداول، افحص القاعدة قبل أي محاولة جديدة.
+
+### 6. إنشاء حساب المدير الأول
 
 ```powershell
 .\.venv\Scripts\python.exe create_initial_manager.py
 ```
 
-Enter an employee name, username, and a **unique strong password** when prompted. No default admin account or password is shipped. Subsequent cashier accounts are created from the Manager interface. The bootstrap command refuses to create a second Manager through this one-time setup flow.
+أدخل اسم الموظف واسم المستخدم وكلمة مرور قوية وفريدة عندما يُطلب منك ذلك. **لا توجد بيانات دخول افتراضية في المستودع.** ولا يسمح سكربت التهيئة بإنشاء مدير ثانٍ عبر المسار الأولي نفسه.
 
-### 6. Run the application
+### 7. تشغيل نظام الكافتيريا
 
 ```powershell
 .\.venv\Scripts\python.exe -m app.main
 ```
 
-Sign in as the local Manager; configure cafeteria information, preparation sections, categories, products, and cashier accounts using the interface. With no data entered yet, the catalog and invoices will be empty.
+سجّل الدخول بحساب المدير، ثم أضف بيانات الكافتيريا وأقسام التحضير والفئات والمنتجات وحسابات أمناء الصندوق من الواجهة.
 
-## Tests and checks
+تبدأ نسخة العرض دون منتجات أو فواتير، وهذا أمر مقصود.
 
-Run the included dependency-free unit tests:
+## الاختبارات
+
+لتشغيل اختبارات الوحدة:
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests/unit -p "test_*.py" -v
 ```
 
-Tests cover application validation, formatting, model behavior, and the schema's expected table/column names. They are **not** a substitute for integration testing against MariaDB, printing devices, or the Qt desktop interface.
+تشمل الاختبارات التحقق من المدخلات وتنسيق القيم وبعض سلوك النماذج، والتوافق الأساسي لأسماء الجداول والأعمدة مع الكود. أثناء تجهيز نسخة العرض **نجحت 10 اختبارات وحدة**، كما نجح إنشاء الجداول الثمانية على MariaDB محلية.
 
-## Data and backups
+هذه النتائج لا تغني عن اختبار كامل لعمليات البيع والطباعة والإلغاء والنسخ الاحتياطي والاستعادة على الأجهزة المستهدفة.
 
-- No operational MariaDB dump or transaction history is provided.
-- Log files, backups, and uploaded cafeteria logos are stored outside the repository under the local user data directory.
-- The schema and initial Manager-creation tool are provided; all other business content is created through the desktop application.
-- The project is configured for a local showcase database named `cafeteria_pos_showcase`; never point it at a production database.
+## حل المشكلات الشائعة
 
-## Development status and limitations
+| المشكلة | الإجراء المقترح |
+| --- | --- |
+| `ModuleNotFoundError: No module named 'mariadb'` | ثبّت `requirements.txt` باستخدام Python داخل `.venv`. |
+| تعذر الاتصال بقاعدة البيانات | تأكد من تشغيل MariaDB وصحة المضيف والمنفذ. |
+| `Access denied for user` | تحقق من اسم المستخدم وكلمة المرور وصلاحيات القاعدة. |
+| رفض إنشاء الجداول لوجود جداول مسبقًا | هذا إجراء حماية؛ افحص القاعدة ولا تحذف الجداول عشوائيًا. |
+| نجاح الاتصال في نافذة PowerShell وفشله في أخرى | أعد تعيين متغيرات البيئة في النافذة الجديدة. |
 
-This is a training/portfolio project. The archived source contains all major interface and application modules, but the original bundle did not include an authoritative SQL schema or actual automated test cases. An inferred SQL schema and initial unit checks have been added here. Test the full POS/receipt/backup workflows with a local MariaDB database and appropriate devices before using it in any real operation.
+## هيكل المشروع
 
-## License and permissions
+| المسار | الوظيفة |
+| --- | --- |
+| `app/models` | نماذج البيانات |
+| `app/repositories` | التعامل مع قاعدة البيانات |
+| `app/services` | منطق الأعمال والبيع والطباعة |
+| `app/ui` | الشاشات والنوافذ والمكوّنات |
+| `app/utils` | أدوات الأمان والتحقق والتنسيق |
+| `database/schema.sql` | مخطط الجداول الفارغة |
+| `scripts/init_database.py` | إنشاء الجداول في قاعدة العرض |
+| `create_initial_manager.py` | إنشاء حساب المدير الأول |
+| `tests/unit` | اختبارات الوحدة |
 
-This repository is shared for source-code review and portfolio purposes. No open-source reuse or redistribution license is granted by repository visibility alone. Obtain permission from the relevant rights holder before reusing the code or associated assets. Third-party package licenses remain applicable.
+## البيانات والنسخ الاحتياطية
+
+- لا يحتوي المستودع على نسخة من قاعدة بيانات تشغيل أو سجل مبيعات حقيقي.
+- ملفات السجلات والنسخ الاحتياطية والشعارات المرفوعة تُحفظ خارج المستودع ضمن مجلدات بيانات المستخدم المحلية.
+- يضيف كل مستخدم بياناته بعد التثبيت، من خلال التطبيق.
+- لا توجّه نسخة العرض إلى قاعدة بيانات إنتاج.
+
+## حالة المشروع وحدوده
+
+هذا المشروع **تدريبي ومخصص لعرض الأعمال**. يحتوي على وحدات التطبيق الأساسية، لكن الحزمة الأصلية لم تتضمن مخطط SQL مرجعيًا أو اختبارات آلية جاهزة؛ لذلك أُضيف مخطط جداول مستنتج من نماذج الكود واستعلاماته، مع اختبارات أولية.
+
+جرى اختبار إنشاء الجداول محليًا. قبل استخدام التطبيق في بيئة عمل فعلية، يجب التحقق من جميع مسارات البيع والطباعة والتقارير والنسخ الاحتياطي والاستعادة والصلاحيات.
+
+## الحقوق والترخيص
+
+يُنشر هذا المستودع لعرض الكود ومراجعته ضمن معرض الأعمال. **إتاحة المستودع للعامة لا تعني منح ترخيص مفتوح لاستخدام الكود أو إعادة توزيعه.** يجب أخذ إذن صاحب الحقوق قبل إعادة استخدام المشروع أو مواده، مع احترام تراخيص المكتبات الخارجية.
